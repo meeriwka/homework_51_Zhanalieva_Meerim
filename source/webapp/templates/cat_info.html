@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Информация</title>
+</head>
+<body style="text-align:center; margin-top:50px;">
+    <h2>Кот - {{ cat.name }}</h2>
+    <img src="{{ cat.get_image }}" alt="кот" width="200"><br><br>
+    <p>Возраст - {{ cat.age }} год</p>
+    <p>Уровень счастья - {{ cat.happiness }}</p>
+    <p>Уровень сытости - {{ cat.fullness }}</p>
+
+    <form method="post">
+        {% csrf_token %}
+        <select name="action">
+            <option value="play">поиграть с котом</option>
+            <option value="feed">покормить кота</option>
+            <option value="sleep">уложить спать кота</option>
+        </select>
+        <br><br>
+        <button type="submit">подтвердить</button>
+    </form>
+</body>
+</html>
